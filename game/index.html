@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TumbleYard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🧱 TumbleYard <span>physics sandbox</span></div>
+    <div class="top-actions">
+      <label class="grav">Gravitasi
+        <input id="gravity" type="range" min="200" max="1800" value="900" step="50">
+        <b id="gravityVal">900</b>
+      </label>
+      <label class="grav">Angin
+        <input id="wind" type="range" min="-300" max="300" value="0" step="20">
+        <b id="windVal">0</b>
+      </label>
+      <button id="pauseBtn" title="Jeda / lanjut (Spasi)">⏸ Jeda</button>
+      <button id="clearBtn" title="Bersihkan semua bagian">🗑 Bersihkan</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <aside id="toolbar" aria-label="Toolbar bangun">
+      <h2>🔧 Bangun</h2>
+      <div class="tools" id="tools"></div>
+      <h2>🎯 Tantangan</h2>
+      <div id="challenges"></div>
+      <div id="scoreBox">
+        <div class="score-row"><span>Bagian</span><b id="partCount">0</b></div>
+        <div class="score-row"><span>Skor</span><b id="score">0</b></div>
+        <div class="score-row"><span>Rekor menara</span><b id="bestTower">0 px</b></div>
+      </div>
+      <p class="hint">Seret dari toolbar ke arena, atau klik lalu klik arena.
+      Seret bagian untuk melempar. Klik kanan menghapus. Roda mouse = zoom.</p>
+    </aside>
+    <div id="toast" hidden></div>
+  </div>
+
+  <footer id="statusbar">
+    <span id="status">Pilih alat, lalu bangun di arena. Gravitasi dan angin bisa diubah kapan saja.</span>
+    <span id="fps"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
